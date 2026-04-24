@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Mercado</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:#fff;
+  padding:15px;
+}
+
+header{
+  text-align:center;
+  color:#22c55e;
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+/* topo */
+.top{
+  background:#111c33;
+  padding:12px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.clear{
+  background:#ef4444;
+  border:none;
+  color:#fff;
+  padding:8px 10px;
+  border-radius:10px;
+}
+
+/* categorias */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin-bottom:10px;
+}
+
+.cat{
+  background:#111c33;
+  border:none;
+  padding:10px;
+  border-radius:10px;
+  color:#fff;
+  font-size:11px;
+}
+
+/* input */
+.input{
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+input{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#111c33;
+  color:#fff;
+}
+
+.add{
+  background:#22c55e;
+  border:none;
+  padding:0 18px;
+  border-radius:10px;
+}
+
+/* ITEM */
+.item{
+  background:#111c33;
+  padding:14px;
+  padding-left:70px;
+  border-radius:12px;
+  margin-bottom:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* conteúdo */
+.content{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+/* nome */
+.name{
+  font-size:16px;
+  text-align:left;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* ícone */
+.icon{
+  font-size:18px;
+}
+
+/* preço */
+.priceArea{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+}
+
+.priceArea span{
+  color:#22c55e;
+  font-weight:bold;
+}
+
+.price{
+  width:70px;
+  text-align:center;
+  border:none;
+  border-radius:6px;
+  padding:4px;
+  background:#0f172a;
+  color:#fff;
+}
+
+/* CONTROLES (VERTICAL PEQUENO) */
+.controls{
+  position:absolute;
+  left:8px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  align-items:center;
+}
+
+.controls button{
+  background:#22c55e;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:12px;
+  width:26px;
+  height:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* quantidade */
+.qty{
+  font-size:12px;
+  color:#94a3b8;
+  text-align:center;
+}
+
+/* concluído */
+.done{
+  opacity:0.6;
+  text-decoration:line-through;
+  border:1px solid #ef4444;
+}
+
+/* delete */
+.del{
+  background:#ef4444;
+  border:none;
+  color:#fff;
+  padding:5px 8px;
+  border-radius:8px;
+}
+
+/* botão confirmar */
+.doneBtn{
+  background:#f59e0b;
+  border:none;
+  padding:5px 8px;
+  border-radius:6px;
+  font-weight:bold;
+  font-size:12px;
+}
+
+/* modal */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.modalBox{
+  background:#111c33;
+  padding:20px;
+  border-radius:12px;
+  width:80%;
+  max-width:300px;
+  text-align:center;
+}
+
+.modalBox h3{
+  color:#22c55e;
+  margin-bottom:10px;
+}
+
+.modalBox input{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  text-align:center;
+  margin-bottom:10px;
+  background:#0f172a;
+  color:#fff;
+}
+
+.modalBox button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background:#22c55e;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>🛒 Meu Mercado</header>
+
+<div class="top">
+💰 Total: R$ <span id="total">0</span>
+<button class="clear" onclick="clearAll()">Limpar</button>
+</div>
+
+<div class="grid">
+<button class="cat" onclick="show('Limpeza')">🧼 Limpeza</button>
+<button class="cat" onclick="show('Frutas')">🍎 Frutas</button>
+<button class="cat" onclick="show('Carnes')">🥩 Carnes</button>
+<button class="cat" onclick="show('Padaria')">🥖 Padaria</button>
+<button class="cat" onclick="show('Bebidas')">🥤 Bebidas</button>
+<button class="cat" onclick="show('Higiene')">🪥 Higiene</button>
+</div>
+
+<div class="input">
+<input id="input" placeholder="Adicionar produto...">
+<button class="add" onclick="add()">+</button>
+</div>
+
+<div id="list"></div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modalBox">
+    <h3>💰 Alterar preço</h3>
+    <input id="priceInput" type="number" inputmode="numeric">
+    <button onclick="savePrice()">Salvar</button>
+  </div>
+</div>
+
+<script>
+
+const db = {
+Limpeza:["Detergente","Sabão em pó","Amaciante","Desinfetante","Esponja","Vassoura","Rodo","Água sanitária","Pano","Álcool","Saco de lixo","Limpa vidro"],
+Frutas:["Banana","Maçã","Uva","Laranja","Melancia","Abacaxi","Manga","Morango","Limão","Pera","Coco","Abacate"],
+Carnes:["Frango","Carne","Picanha","Linguiça","Peixe","Bacon","Ovos","Costela","Alcatra","Salsicha","Frango inteiro","Carne moída"],
+Padaria:["Pão francês","Bolo","Rosca","Croissant","Pão doce","Torrada","Baguete","Biscoito","Torta","Cupcake","Pão integral","Pão doce"],
+Bebidas:["Coca","Pepsi","Suco","Água","Café","Chá","Leite","Energético","Vinho","Cerveja","Refrigerante","Isotônico"],
+Higiene:["Shampoo","Sabonete","Escova","Desodorante","Perfume","Papel higiênico","Creme","Pasta de dente","Hidratante","Barbeador","Fio dental","Sabonete líquido"]
+};
+
+let items = JSON.parse(localStorage.getItem("items")) || [];
+let priceIndex = null;
+
+/* ÍCONE FIXO */
+function getIcon(){
+  return "🛒";
+}
+
+/* ADD */
+function add(name){
+  const input=document.getElementById("input");
+  const text=name||input.value;
+  if(!text) return;
+
+  let found=items.find(i=>i.name===text);
+
+  if(found){
+    found.qty++;
+  }else{
+    items.push({name:text,qty:1,price:4,bought:false});
+  }
+
+  save(); render();
+  input.value="";
+}
+
+/* SHOW */
+function show(cat){
+  const list=document.getElementById("list");
+  list.innerHTML="<h3>"+cat+"</h3>";
+
+  db[cat].forEach(p=>{
+    list.innerHTML+=`<div class="item" onclick="add('${p}')">${p}</div>`;
+  });
+}
+
+/* + - */
+function plus(i){
+  items[i].qty++;
+  save(); render();
+}
+
+function minus(i){
+  if(items[i].qty>1) items[i].qty--;
+  else items.splice(i,1);
+  save(); render();
+}
+
+/* DONE */
+function toggleDone(i){
+  items[i].bought=!items[i].bought;
+  save(); render();
+}
+
+/* PREÇO */
+function openPrice(i){
+  priceIndex=i;
+  document.getElementById("priceInput").value=items[i].price;
+  document.getElementById("modal").style.display="flex";
+}
+
+function savePrice(){
+  const val=document.getElementById("priceInput").value;
+  items[priceIndex].price=parseFloat(val)||0;
+  document.getElementById("modal").style.display="none";
+  save(); calc(); render();
+}
+
+/* DELETE */
+function remove(i){
+  items.splice(i,1);
+  save(); render();
+}
+
+/* TOTAL */
+function calc(){
+  let t=0;
+  items.forEach(i=>{
+    if(!i.bought) t+=i.price*i.qty;
+  });
+  document.getElementById("total").innerText=t.toFixed(2);
+}
+
+/* RENDER */
+function render(){
+  const list=document.getElementById("list");
+  list.innerHTML="<h3>Sua Lista</h3>";
+
+  items.forEach((i,index)=>{
+    list.innerHTML+=`
+      <div class="item ${i.bought?'done':''}">
+
+        <div class="controls">
+          <button onclick="event.stopPropagation(); minus(${index})">−</button>
+          <div class="qty">${i.qty}</div>
+          <button onclick="event.stopPropagation(); plus(${index})">+</button>
+        </div>
+
+        <div class="content">
+
+          <div class="name">
+            <span class="icon">${getIcon()}</span>
+            ${i.name}
+          </div>
+
+          <div class="priceArea">
+            <span>R$</span>
+            <input class="price" type="number"
+              inputmode="numeric"
+              value="${i.price}"
+              onclick="openPrice(${index})"
+              readonly>
+          </div>
+
+        </div>
+
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="doneBtn"
+          onclick="event.stopPropagation(); toggleDone(${index})">✔</button>
+
+          <button class="del"
+          onclick="remove(${index})">X</button>
+        </div>
+
+      </div>
+    `;
+  });
+
+  calc();
+}
+
+/* LIMPAR */
+function clearAll(){
+  items=[];
+  save(); render();
+}
+
+function save(){
+  localStorage.setItem("items",JSON.stringify(items));
+}
+
+render();
+
+</script>
+
+</body>
+</html>
